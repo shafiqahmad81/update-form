@@ -56,6 +56,9 @@
             font-weight: 600;
             color: #222;
         }
+        .mb-10{
+            margin-bottom: 16px;
+        }
 
         .error {
             color: red;
@@ -915,54 +918,93 @@
                     errorEl.style.color = "red";
                     errorEl.style.fontSize = "14px";
                     errorEl.style.marginTop = "5px";
+                    errorEl.style.marginBottom = "0px";
                     group.appendChild(errorEl);
                 }
             });
 
             // ===================== Validation Functions =====================
-            function getErrorMessage(input) {
-                if (input.type === "radio") return "Please select an option";
-                if (input.type === "checkbox") return "Please select at least one option";
-                if (input.name) return `${input.name} is required`;
-                if (input.id) return `${input.id} is required`;
-                return "This field is required";
-            }
-
             function validateGroup(group) {
                 const errorEl = group.querySelector(".error");
-                errorEl.textContent = "";
 
-                // Check text, textarea, select
-                const input = group.querySelector("input[required], select[required], textarea[required]");
-                if (input) {
+                errorEl.textContent = "";
+                errorEl.style.display = "none";
+
+                const requiredInputs = group.querySelectorAll("[required]");
+                if (requiredInputs.length === 0) return true;
+
+                let isValid = true;
+
+                requiredInputs.forEach(input => {
+
+                    // TEXT / TEXTAREA
                     if (input.type === "text" || input.tagName.toLowerCase() === "textarea") {
                         if (!input.value.trim()) {
                             errorEl.textContent = "This field is required";
-                            return false;
+                            isValid = false;
                         }
-                    } else if (input.tagName.toLowerCase() === "select") {
+                    }
+
+                    // EMAIL
+                    else if (input.type === "email") {
+                        const emailValue = input.value.trim();
+                        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                        if (!emailValue) {
+                            errorEl.textContent = "Email is required";
+                            isValid = false;
+                        } 
+                        else if (!emailPattern.test(emailValue)) {
+                            errorEl.textContent = "Please enter a valid email address";
+                            isValid = false;
+                        }
+                    }
+
+                    // PHONE 
+                   else if (input.type === "tel") {
+                        const phoneValue = input.value.trim();
+
+                        if (!phoneValue) {
+                            errorEl.textContent = "Phone number is required";
+                            isValid = false;
+                        } 
+                        else if (phoneValue.length !== 11) {
+                            errorEl.textContent = "Phone number must be 11 digits";
+                            isValid = false;
+                        }
+                    }
+
+                    // SELECT
+                    else if (input.tagName.toLowerCase() === "select") {
                         if (!input.value || input.value.toLowerCase().includes("select")) {
                             errorEl.textContent = "Please select an option";
-                            return false;
-                        }
-                    } else if (input.type === "radio") {
-                        const name = input.name;
-                        const checked = form.querySelectorAll(`input[name="${name}"]:checked`);
-                        if (checked.length === 0) {
-                            errorEl.textContent = getErrorMessage(input);
-                            return false;
+                            isValid = false;
                         }
                     }
-                }
 
-                // Check checkbox group
-                const checkboxes = group.querySelectorAll('input[type="checkbox"]');
-                if (checkboxes.length > 0) {
-                    const checked = Array.from(checkboxes).some(cb => cb.checked);
-                    if (!checked) {
-                        errorEl.textContent = getErrorMessage(checkboxes[0]);
-                        return false;
+                    // RADIO
+                    else if (input.type === "radio") {
+                        const checked = group.querySelectorAll(`input[name="${input.name}"]:checked`);
+                        if (checked.length === 0) {
+                            errorEl.textContent = "Please select an option";
+                            isValid = false;
+                        }
                     }
+
+                    // CHECKBOX
+                    else if (input.type === "checkbox") {
+                        const checkboxes = group.querySelectorAll(`input[type="checkbox"][required]`);
+                        const checked = Array.from(checkboxes).some(cb => cb.checked);
+                        if (!checked) {
+                            errorEl.textContent = "Please select at least one option";
+                            isValid = false;
+                        }
+                    }
+                });
+
+                if (!isValid) {
+                    errorEl.style.display = "block";
+                    return false;
                 }
 
                 return true;

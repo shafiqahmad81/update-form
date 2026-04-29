@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <title>Document</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            font-family: "Barlow", sans-serif;
+            padding: 40px 0;
+            background: #f8f8f8;
+            color: #333;
+        }
+
+        .container {
+            width: 720px;
+            height: 720px;
+            overflow-y: scroll;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px 35px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .container::-webkit-scrollbar {
+            display: none;
+        }
+
+
+        h2 {
+            text-align: center;
+            font-size: 24px;
+            line-height: 28px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            line-height: 24px;
+            font-weight: 600;
+            color: #222;
+        }
+        h4{
+            font-size: 18px;
+            line-height: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #222;
+        }
+
+        p{
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 400;
+            color: #222;
+            line-height: 24px;
+        }
+
+        .mb-10{
+            margin-bottom: 16px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        input,
+        select {
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid #cfcfcf;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: #fff;
+            width: 100%;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #000;
+        }
+
+        .full-width {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #777;
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 100%;
+            height: 16px;
+            cursor: pointer;
+            max-width: 16px;
+        }
+
+        .form-group-wrap {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px 40px;
+            margin-top: 10px;
+        }
+
+        .checkbox-grid-custom {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 12px 40px;
+            margin-top: 10px;
+        }
+
+        .checkbox-grid-custom label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .checkbox-grid label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .checkbox-grid.two-col {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cfcfcf;
+            border-radius: 6px;
+            font-size: 14px;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #000;
+        }
+
+        .file-upload {
+            position: relative;
+            border: 2px dashed #cfcfcf;
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fafafa;
+        }
+
+        .file-upload:hover {
+            border-color: #000;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload span {
+            font-size: 14px;
+            color: #666;
+        }
+
+        #FDCPA,
+        #TCPA,
+        #FCRA {
+            display: none;
+        }
+
+        .submitbutton {
+            width: 100%;
+            background-color: #26A6A6;
+            padding: 10px;
+            cursor: pointer;
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 24px;
+            border-radius: 10px;
+            transition: 0.3s ease-in-out;
+            margin-top: 20px;
+        }
+
+        .submitbutton:hover {
+            background-color: #A99E74;
+            color: white;
+        }
+
+        .form-control {
+            cursor: pointer;
+        }
+
+        .date-field {
+            position: relative;
+        }
+
+        .date-field .form-control {
+            padding-right: 45px;
+        }
+
+        .date-field .calendar-icon {
+            position: absolute;
+            right: 12px;
+            top: 45%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px 40px 10px 12px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #fff;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='m67.41 45.41-2.82-2.82L50 57.17 35.41 42.59l-2.82 2.82L50 62.83z' fill='%23000000'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right center;
+            background-size: 28px;
+            cursor: pointer;
+        }
+
+        .custom-select select::-ms-expand {
+            display: none;
+        }
+
+
+        /* year */
+        .year-picker-wrapper {
+            position: relative;
+        }
+
+        .year-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            background: #fff;
+            display: none;
+            z-index: 999;
+            border-radius: 6px;
+        }
+
+        .year-dropdown div {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .year-dropdown div:hover {
+            background: #f2f2f2;
+        }
+
+
+        @media (max-width: 768px) {
+            .container {
+                width: 92%;
+                height: auto;
+                padding: 20px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .checkbox-grid,
+            .checkbox-grid.two-col {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+
+            .checkbox-grid,
+            .checkbox-grid.two-col {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            h3 {
+                font-size: 16px;
+            }
+
+            input,
+            select {
+                height: 36px;
+                padding: 0 10px;
+                border-radius: 5px;
+                font-size: 12px;
+            }
+
+            .full-width {
+                margin-bottom: 10px;
+            }
+
+            .form-group-wrap {
+                flex-direction: column;
+                gap: 0px;
+            }
+
+            .radio-group {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <form id="contactForm" novalidate>
+        <div class="container form-section">
+            <h2>Business Formation Intake Questionnaire</h2>
+            <p>Please complete this form so we can properly evaluate and register your business entity. The information you provide will be used to prepare the necessary formation documents.</p>
+            <h3>Section 1: Client Information</h3>
+            <!-- First + Last Name -->
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="firstName">Full Legal Name</label>
+                    <input type="text" id="firstName" name="first_name" placeholder="Enter first name" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Preferred Name</label>
+                    <input type="text" id="lastName" name="last_name" placeholder="Enter last name" required />
+                </div>
+            </div> 
+
+            <!-- Email -->
+            <div class="form-group full-width">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email" required />
+            </div>
+
+            <!-- Telephone -->
+            <div class="form-group full-width">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone_number" required />
+            </div>
+
+            <!-- Address -->
+            <div class="form-group full-width">
+                <label for="address">Mailing Address</label>
+                <input type="text" id="address" name="address" placeholder="Street address" required />
+            </div>
+
+            <!-- City -->
+            <div class="form-group full-width">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" required placeholder="Enter city" required />
+            </div>
+
+            <!-- State -->
+            <div class="form-group full-width">
+                <label for="city">State</label>
+                <input type="text" id="city" name="city" required placeholder="Enter city" required />
+            </div>
+
+            <!-- Zip Code -->
+            <div class="form-group full-width">
+                <label for="city">Zip Code</label>
+                <input type="text" id="city" name="city" required placeholder="Enter city" required />
+            </div>
+
+            <div class="form-group full-width">
+                <label>Best method of communication</label>
+
+                <div class="checkbox-grid-custom" data-required="true">
+                    <label><input type="checkbox" name="collector_phone" /> Phone</label>
+                    <label><input type="checkbox" name="collector_message" /> Email</label>
+                    <label><input type="checkbox" name="collector_voicemails" /> Text</label>
+                </div>
+            </div>
+
+             
+            <div class="form-group full-width">
+                <label class="mb-10">Are you the sole owner of the business?</label>
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="business" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="business" value="No" />
+                        No
+                    </label>
+                </div>
+            </div>
+             
+            <div class="form-group full-width">
+                <label for="text">If not, please list the names and email addresses of all additional owners or partners.</label>
+                <input type="text" id="email" name="email" required />
+            </div>
+
+            <h3>Section 2: Business Formation Information</h3>
+
+            <div class="form-group full-width">
+                <label for="text">What state would you like to register for your business in?</label>
+                <input type="text" id="email" name="email" required />
+            </div>
+            
+            <div class="form-group full-width">
+                <label class="mb-10">Do you currently live in the state where you plan to register for the business?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="business2" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="business2" value="No" />
+                        No
+                    </label>
+                </div>
+            </div>
+            <div class="form-group full-width">
+                <label class="mb-10">If not, do you need a Registered Agent service in that state?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="state" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="state" value="No" />
+                        No
+                    </label>
+                </div>
+            </div>
+
+            <h3>Section 3: Business Name Information</h3>
+            
+            <div class="form-group full-width">
+                <label for="text">Proposed Business Name</label>
+                <input type="text" id="text" name="text" required />
+            </div>
+            <div class="form-group full-width">
+                <label for="text">Provide a second business name option in case the first name is unavailable?</label>
+                <input type="text" id="text" name="text" required />
+            </div>
+            
+
+            <div class="form-group full-width">
+                <label class="mb-10">Do you want us to conduct a business name availability search?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="search" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="search" value="No" />
+                        No
+                    </label>
+                </div>
+            </div>
+            <div class="form-group full-width">
+                <label class="mb-10">Would you like assistance with trademark research or protection?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="protection" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="protection" value="No" />
+                        No
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="protection" value="Not sure" />
+                        Not sure
+                    </label>
+                </div>
+            </div>
+
+            <h3>Section 4: Type of Business Entity</h3>
+            
+            <div class="form-group full-width">
+                <label class="mb-10">What type of entity are you interested in forming?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="forming" value="LLC" required />
+                        LLC (Limited Liability Company)
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="forming" value="Corporation" />
+                        S-Corporation
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="forming" value="Partnership" />
+                        Partnership
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="forming" value="Nonprofit" />
+                        Nonprofit
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="forming" value="Proprietorship" />
+                        Sole Proprietorship
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="forming" value="Not sure" />
+                        Not sure (Need consultation)
+                    </label>
+                </div>
+            </div>
+            <div class="form-group full-width">
+                <label class="mb-10">If you selected LLC, how will the LLC be managed?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="forming" value="LLC" required />
+                        Member Managed
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="forming" value="Corporation" />
+                        Manager Managed
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="forming" value="Partnership" />
+                        Not sure
+                    </label>
+                </div>
+            </div>
+
+            <h3>Section 5: Business Purpose</h3>
+            
+            <div class="form-group full-width">
+                <label for="text">What is the primary purpose of your business?</label>
+                <input type="text" id="text" name="text" required />
+            </div>
+            <div class="form-group full-width">
+                <label for="text">Provide a brief description of the products or services your business will offer.</label>
+                <input type="text" id="text" name="text" required />
+            </div>
+            <div class="form-group full-width">
+                <label for="text">What industry is your business in?</label>
+                <input type="text" id="text" name="text" required />
+            </div>
+
+            <h3>Section 6: Business Address</h3>
+            
+            <div class="form-group full-width">
+                <label for="text">What will be the principal business address?</label>
+                <input type="text" id="text" name="text" required />
+            </div>
+            
+            <div class="form-group full-width">
+                <label class="mb-10">Will your business operate from:</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="operate" value="based" required />
+                        Home-based 
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="operate" value="location" />
+                        Commercial location
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="operate" value="Online" />
+                        Virtual/Online only
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="operate" value="Mobile" />
+                        Mobile business
+                    </label>
+                </div>
+            </div>
+            <h3>Section 7: Ownership Structure</h3>
+            
+            <div class="form-group full-width">
+                <label for="text">How many owners will the business have?</label>
+                <input type="text" id="text" name="text" />
+            </div>
+
+            <div class="form-group full-width">
+                <label for="text">Please list all owners and their ownership percentages.</label>
+                <input type="text" id="text" name="text" />
+            </div>
+
+            <h4>For each owner provide:</h4>
+
+            <div class="form-group full-width">
+                <label for="text">Full Legal Name</label>
+                <input type="text" id="text" name="text" />
+            </div>
+            <div class="form-group full-width">
+                <label for="Address">Address</label>
+                <input type="text" id="Address" name="text" />
+            </div>
+            <div class="form-group full-width">
+                <label for="ownerEmail">Email</label>
+                <input type="email" id="ownerEmail" name="email" />
+            </div>
+            
+            <div class="form-group full-width">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone_number" />
+            </div>
+            <div class="form-group full-width">
+                <label for="Ownership">Ownership Percentage</label>
+                <input type="text" id="Ownership" name="text" />
+            </div>
+
+            <h3>Section 8: EIN (Federal Tax ID)</h3>
+            
+            <div class="form-group full-width">
+                <label class="mb-10">Has your business already obtained an EIN from the Internal Revenue Service?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="RevenueService" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="RevenueService" value="No" />
+                        No
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group full-width">
+                <label for="EIN">If yes, please provide the EIN.</label>
+                <input type="text" id="EIN" name="text" />
+            </div>
+           
+            <div class="form-group full-width">
+                <label class="mb-10"> If not, would you like us to obtain an EIN on your behalf?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="EIN" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="EIN" value="No" />
+                        No
+                    </label>
+                </div>
+            </div>
+            <h3>Section 9: Tax Classification</h3>
+            
+            <div class="form-group full-width">
+                <label class="mb-10">How would you like your business to be taxed?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="taxed" value="LLC" required />
+                        Default LLC taxation
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="taxed" value="S-Corp" />
+                        S-Corp election
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="taxed" value="C-Corp" />
+                        C-Corp election
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="taxed" value="Not sure" />
+                        Not sure (Need guidance) 
+                    </label>
+                </div>
+            </div>
+             
+            <div class="form-group full-width">
+                <label class="mb-10"> Do you currently have a CPA or tax professional?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="professional" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="professional" value="No" />
+                        No
+                    </label>
+                </div>
+            </div>
+
+            <h3>Section 10: Business Licensing</h3>
+            
+            <div class="form-group full-width">
+                <label class="mb-10"> Will your business require special licenses or permits?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="permits" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="permits" value="No" />
+                        No
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="permits" value="Not sure" />
+                        Not sure
+                    </label>
+                </div>
+            </div> 
+            <div class="form-group full-width">
+                <label class="mb-10">Do you need assistance researching required state or local licenses? </label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="locallicenses" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="locallicenses" value="No" />
+                        No
+                    </label>
+                </div>
+            </div> 
+
+            <h3>Section 11: Banking & Financial Setup</h3>
+
+            <div class="form-group full-width">
+                <label class="mb-10">Would you like assistance opening a business bank account?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="account" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="account" value="No" />
+                        No
+                    </label>
+                </div>
+            </div> 
+
+            <div class="form-group full-width">
+                <label class="mb-10">Do you need assistance in establishing business credit?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="businesscredit" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="businesscredit" value="No" />
+                        No
+                    </label>
+                </div>
+            </div> 
+
+            <h3>Section 12: Branding & Online Presence</h3>
+
+            <div class="form-group full-width">
+                <label class="mb-10">Do you already have social media accounts for your business?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="yourbusiness" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="yourbusiness" value="No" />
+                        No
+                    </label>
+                </div>
+            </div> 
+            
+            <div class="form-group full-width">
+                <label for="handles">If yes, list your social media handles.</label>
+                <input type="text" id="handles" name="handles" />
+            </div>
+            
+            <div class="form-group full-width">
+                <label class="mb-10">If not, would you like assistance creating social media pages?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="mediapages" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="mediapages" value="No" />
+                        No
+                    </label>
+                </div>
+            </div> 
+            <div class="form-group full-width">
+                <label class="mb-10">Which platforms are you interested in?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="platforms" value="Instagram" required />
+                        Instagram
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="platforms" value="Facebook" />
+                        Facebook
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="platforms" value="TikTok" />
+                        TikTok
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="platforms" value="LinkedIn" />
+                        LinkedIn
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="platforms" value="YouTube" />
+                        YouTube
+                    </label>
+                </div>
+            </div> 
+
+            <h3>Section 13: Website Services</h3>
+
+            <div class="form-group full-width">
+                <label class="mb-10">Do you currently have a website?</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="website" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="website" value="No" />
+                        No
+                    </label>
+                </div>
+            </div> 
+            
+            <div class="form-group full-width">
+                <label for="URL">If yes, provide the website URL.</label>
+                <input type="url" id="URL" name="URL" />
+            </div>
+
+            <div class="form-group full-width">
+                <label class="mb-10">Would you like assistance with:</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="assistance" value="Website design" required />
+                        Website design
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="assistance" value="Domain purchase" />
+                        Domain purchase
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="assistance" value="Business email setup" />
+                        Business email setup
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="assistance" value="Website hosting" />
+                        Website hosting
+                    </label>
+                </div>
+            </div> 
+
+            <h3>Section 14: Business Operations</h3>
+            
+            <div class="form-group full-width">
+                <label for="launch">When do you plan to officially launch your business?</label>
+                <input type="text" id="launch" name="launch" />
+            </div>
+            
+            <div class="form-group full-width">
+                <label class="mb-10">Will you have employees? </label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="employees" value="Yes" required />
+                        Yes
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" name="employees" value="No" />
+                        No
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="employees" value="Not sure" />
+                        Not sure
+                    </label>
+                </div>
+            </div> 
+            
+            <div class="form-group full-width">
+                <label for="many">If yes, approximately how many?</label>
+                <input type="text" id="many" name="many" />
+            </div>
+
+            <h3>Section 15: Documents (upload feature should be provided)</h3>
+            <!-- File Upload -->
+            <div class="form-group full-width">
+                <label>Please upload a copy of your government-issued ID (if EIN filing is completed on your behalf).</label>
+
+                <div class="file-upload">
+                    <input type="file" id="fileUpload" name="file_fdcpa" multiple />
+                    <span>Upload any existing business documents if applicable.</span>
+                </div>
+
+            </div>
+
+            <h3>Section 16: Additional Notes</h3>
+
+            <div class="form-group full-width">
+                <label for="notes">Is there anything else you would like us to know about your business?</label>
+                <textarea id="notes" name="notes" rows="5"></textarea>
+            </div>
+
+            <h3>Section 17: Agreement</h3>
+            <div class="form-group full-width">
+
+                <div class="checkbox-grid-custom" data-required="true">
+                    <label><input type="checkbox" name="collector_phone" /> I certify that the information provided is accurate.</label>
+                    <label><input type="checkbox" name="collector_message" /> I understand business formation services do not constitute legal or tax advice.</label>
+                </div>
+            </div>
+
+
+
+
+
+
+            <button type="submit" class="submitbutton">submit</button>
+        </div>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("contactForm");
+
+            // ===================== Sections (Conditional Display) =====================
+            const sections = {
+                FDCPA: document.getElementById("FDCPA"),
+                TCPA: document.getElementById("TCPA"),
+                FCRA: document.getElementById("FCRA"),
+            };
+
+            function hideAllSections() {
+                Object.values(sections).forEach(sec => sec.style.display = "none");
+            }
+
+            // Show initially selected section
+            const checked = document.querySelector('input[name="caseType"]:checked');
+            if (checked && sections[checked.value]) sections[checked.value].style.display = "block";
+
+            // Change section when radio is selected
+            const radios = document.querySelectorAll('input[name="caseType"]');
+            radios.forEach(radio => {
+                radio.addEventListener("change", function () {
+                    hideAllSections();
+                    if (sections[this.value]) sections[this.value].style.display = "block";
+                });
+            });
+
+            // ===================== Error Elements =====================
+            const formGroups = Array.from(form.querySelectorAll(".form-group"));
+            formGroups.forEach(group => {
+                if (!group.querySelector(".error")) {
+                    const errorEl = document.createElement("p");
+                    errorEl.classList.add("error");
+                    errorEl.style.color = "red";
+                    errorEl.style.fontSize = "14px";
+                    errorEl.style.marginTop = "5px";
+                    errorEl.style.marginBottom = "0px";
+                    group.appendChild(errorEl);
+                }
+            });
+
+            // ===================== Validation Functions =====================
+            function validateGroup(group) {
+                const errorEl = group.querySelector(".error");
+
+                errorEl.textContent = "";
+                errorEl.style.display = "none";
+
+                const requiredInputs = group.querySelectorAll("[required]");
+                if (requiredInputs.length === 0) return true;
+
+                let isValid = true;
+
+                requiredInputs.forEach(input => {
+
+                    // TEXT / TEXTAREA
+                    if (input.type === "text" || input.tagName.toLowerCase() === "textarea") {
+                        if (!input.value.trim()) {
+                            errorEl.textContent = "This field is required";
+                            isValid = false;
+                        }
+                    }
+
+                    // EMAIL
+                    else if (input.type === "email") {
+                        const emailValue = input.value.trim();
+                        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                        if (!emailValue) {
+                            errorEl.textContent = "Email is required";
+                            isValid = false;
+                        } 
+                        else if (!emailPattern.test(emailValue)) {
+                            errorEl.textContent = "Please enter a valid email address";
+                            isValid = false;
+                        }
+                    }
+
+                    // PHONE 
+                   else if (input.type === "tel") {
+                        const phoneValue = input.value.trim();
+
+                        if (!phoneValue) {
+                            errorEl.textContent = "Phone number is required";
+                            isValid = false;
+                        } 
+                        else if (phoneValue.length !== 11) {
+                            errorEl.textContent = "Phone number must be 11 digits";
+                            isValid = false;
+                        }
+                    }
+
+                    // SELECT
+                    else if (input.tagName.toLowerCase() === "select") {
+                        if (!input.value || input.value.toLowerCase().includes("select")) {
+                            errorEl.textContent = "Please select an option";
+                            isValid = false;
+                        }
+                    }
+
+                    // RADIO
+                    else if (input.type === "radio") {
+                        const checked = group.querySelectorAll(`input[name="${input.name}"]:checked`);
+                        if (checked.length === 0) {
+                            errorEl.textContent = "Please select an option";
+                            isValid = false;
+                        }
+                    }
+
+                    // CHECKBOX
+                    else if (input.type === "checkbox") {
+                        const checkboxes = group.querySelectorAll(`input[type="checkbox"][required]`);
+                        const checked = Array.from(checkboxes).some(cb => cb.checked);
+                        if (!checked) {
+                            errorEl.textContent = "Please select at least one option";
+                            isValid = false;
+                        }
+                    }
+                });
+
+                if (!isValid) {
+                    errorEl.style.display = "block";
+                    return false;
+                }
+
+                return true;
+            }
+
+            // ===================== Real-time Validation =====================
+            formGroups.forEach(group => {
+                group.addEventListener("input", () => {
+                    if (group.offsetParent !== null) validateGroup(group);
+                });
+                group.addEventListener("change", () => {
+                    if (group.offsetParent !== null) validateGroup(group);
+                });
+            });
+
+            emailjs.init("sZLdcaYEJ4puJUxDR");
+
+            // ===================== Form Submit =====================
+            // ===================== Form Submit =====================
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // Validate all visible groups
+                formGroups.forEach(group => {
+                    if (group.offsetParent !== null) {
+                        const valid = validateGroup(group);
+                        if (!valid) isValid = false;
+                    }
+                });
+
+                if (!isValid) {
+                    alert("Please fill in all required fields and select options where needed.");
+                    return;
+                }
+
+                const visibleInputs = Array.from(form.querySelectorAll("input, select, textarea"))
+                    .filter(input => input.offsetParent !== null);
+
+                const emailData = {};
+                visibleInputs.forEach(input => {
+                    if (input.type === "checkbox") {
+                        if (!emailData[input.name]) emailData[input.name] = [];
+                        if (input.checked) emailData[input.name].push(input.value || "Yes");
+                    } else if (input.type === "file") {
+                        if (input.files.length > 0) {
+                            emailData[input.name] = input.files;
+                        }
+                    } else {
+                        emailData[input.name] = input.value;
+                    }
+                });
+
+                // --- Send Admin Email ---
+                emailjs.send("service_ecahd5b", "template_1lcg18e", emailData)
+
+                // --- Send User Email ---
+                const userData = {
+                    to_name: emailData.first_name || "User",
+                    message: "Thank you for contacting us!"
+                };
+                emailjs.send("service_ecahd5b", "template_2oxs34t", userData)
+
+                alert("Form submitted successfully!");
+                form.reset();
+                hideAllSections();
+            });
+
+        });
+
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            flatpickr(".customDay", {
+                dateFormat: "d-m-y",
+                allowInput: false,
+                disableMobile: true
+            });
+            // Time Picker
+            flatpickr(".customTime", {
+                enableTime: true,
+                noCalendar: true, // only time
+                dateFormat: "h:i K", // 03:30 PM
+                time_24hr: false,
+                allowInput: false,
+                disableMobile: true
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const currentYear = new Date().getFullYear();
+            document.querySelectorAll(".year-input").forEach(function (input) {
+                const wrapper = input.closest(".year-picker-wrapper");
+                const dropdown = wrapper.querySelector(".year-dropdown");
+                for (let y = currentYear; y >= 1900; y--) {
+                    const div = document.createElement("div");
+                    div.textContent = y;
+
+                    div.addEventListener("click", function () {
+                        input.value = this.textContent;
+                        dropdown.style.display = "none";
+                    });
+
+                    dropdown.appendChild(div);
+                }
+                input.addEventListener("click", function (e) {
+                    e.stopPropagation();
+
+                    document.querySelectorAll(".year-dropdown").forEach(d => {
+                        if (d !== dropdown) d.style.display = "none";
+                    });
+
+                    dropdown.style.display = "block";
+                });
+            });
+
+            document.addEventListener("click", function () {
+                document.querySelectorAll(".year-dropdown").forEach(d => d.style.display = "none");
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
